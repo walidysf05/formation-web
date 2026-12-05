@@ -172,10 +172,10 @@ Les cas couvrent les classes d'équivalence valides et invalides et leurs fronti
 
 | Indicateur | Avant corrections | Après corrections |
 |---|---:|---:|
-| Cas réussis | 49 |  |
-| Cas en échec | 5 |  |
-| Cas bloqués | 1 |  |
-| Issues ouvertes | 6 (5 bugs + 1 question) | — |
+| Cas réussis | 49 | 54 |
+| Cas en échec | 5 | 1 |
+| Cas bloqués | 1 | 1 |
+| Issues ouvertes | 6 (5 bugs + 1 question) | 1 (Q) |
 
 
 ### Issues liées
