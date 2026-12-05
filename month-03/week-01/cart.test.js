@@ -67,6 +67,14 @@ test("add() rejects null and undefined with a clear error", () => {
   assertEqual(cart.itemCount, 1);
 });
 
+test("add() refuses a total that cannot be represented exactly", () => {
+  const cart = new Cart();
+  cart.add(new Product("A", Number.MAX_SAFE_INTEGER, 1));
+  assertThrows(() => cart.add(new Product("B", 2, 1)));
+  assertEqual(cart.total, Number.MAX_SAFE_INTEGER);
+  assertEqual(cart.lines.length, 1);
+});
+
 test("add() refuses when the stock is too low", () => {
   const cart = new Cart();
   assertThrows(() => cart.add(makeKeyboard(2), 3));

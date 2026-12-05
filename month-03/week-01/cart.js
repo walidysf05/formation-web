@@ -57,13 +57,35 @@ export class Cart {
 
     const line = this.#findLine(product);
     const alreadyInCart = line ? line.quantity : 0;
+    const wantedQuantity = alreadyInCart + quantity;
+    const projectedItemCount = this.#lines.reduce(
+      (sum, item) => sum + BigInt(item.quantity),
+      0n,
+    ) + BigInt(quantity);
 
-    if (!product.isAvailable(alreadyInCart + quantity)) {
+    if (
+      !Number.isSafeInteger(wantedQuantity) ||
+      projectedItemCount > BigInt(Number.MAX_SAFE_INTEGER)
+    ) {
+      throw new Error("cart quantity exceeds the maximum safe integer");
+    }
+    if (!product.isAvailable(wantedQuantity)) {
       throw new Error(`not enough stock for "${product.name}"`);
     }
 
+    // Keep cart totals exact: Number cannot represent every integer above
+    // Number.MAX_SAFE_INTEGER, so refuse an addition that would exceed it.
+    const projectedTotal = this.#lines.reduce(
+      (sum, item) => sum + BigInt(item.product.price) * BigInt(item.quantity),
+      0n,
+    ) + BigInt(product.price) * BigInt(quantity);
+
+    if (projectedTotal > BigInt(Number.MAX_SAFE_INTEGER)) {
+      throw new Error("cart total exceeds the maximum safe integer in cents");
+    }
+
     if (line) {
-      line.quantity += quantity;
+      line.quantity = wantedQuantity;
     } else {
       this.#lines.push({ product, quantity });
     }
