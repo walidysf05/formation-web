@@ -43,6 +43,16 @@ export class Cart {
    * @returns {void}
    */
   add(product, quantity = 1) {
+    if (
+      product === null ||
+      typeof product !== "object" ||
+      typeof product.isAvailable !== "function" ||
+      typeof product.name !== "string" ||
+      !Number.isSafeInteger(product.price) ||
+      product.price < 0
+    ) {
+      throw new Error("product must be a valid product");
+    }
     assertPositiveInteger(quantity, "quantity");
 
     const line = this.#findLine(product);

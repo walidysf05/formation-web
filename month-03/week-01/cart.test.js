@@ -52,6 +52,21 @@ test("add() rejects an object without isAvailable()", () => {
   assertThrows(() => new Cart().add({ name: "Fake", price: 1 }));
 });
 
+test("add() rejects null and undefined with a clear error", () => {
+  const cart = new Cart();
+  cart.add(makeKeyboard());
+  for (const value of [null, undefined]) {
+    let message;
+    try {
+      cart.add(value);
+    } catch (error) {
+      message = error.message;
+    }
+    assertEqual(message, "product must be a valid product");
+  }
+  assertEqual(cart.itemCount, 1);
+});
+
 test("add() refuses when the stock is too low", () => {
   const cart = new Cart();
   assertThrows(() => cart.add(makeKeyboard(2), 3));
