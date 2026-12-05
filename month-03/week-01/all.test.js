@@ -6,3 +6,4 @@ import "./perishable-product.test.js";
 import "./digital-product.test.js";
 import "./polymorphism.test.js";
 import "./promo.test.js";
+import "./money.test.js";
