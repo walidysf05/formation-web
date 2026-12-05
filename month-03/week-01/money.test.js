@@ -22,4 +22,5 @@ test("formatEuro() rejects a value that is not a whole number of cents", () => {
   assertThrows(() => formatEuro(29.9));
   assertThrows(() => formatEuro("2990"));
   assertThrows(() => formatEuro(Infinity));
+  assertThrows(() => formatEuro(Number.MAX_SAFE_INTEGER + 1));
 });
