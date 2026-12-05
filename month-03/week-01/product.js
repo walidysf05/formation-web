@@ -18,18 +18,18 @@ export class Product {
 
   /**
    * @param {string} name - Product name (non-empty string, surrounding spaces are trimmed).
-   * @param {number} price - Price in cents: integer >= 0.
-   * @param {number} [stock=0] - Quantity in stock: integer >= 0.
+   * @param {number} price - Price in cents: safe integer >= 0.
+   * @param {number} [stock=0] - Quantity in stock: safe integer >= 0.
    * @throws {Error} If the name, the price or the stock is invalid.
    */
   constructor(name, price, stock = 0) {
     if (typeof name !== "string" || name.trim() === "") {
       throw new Error("name must be a non-empty string");
     }
-    if (!Number.isInteger(price) || price < 0) {
+    if (!Number.isSafeInteger(price) || price < 0) {
       throw new Error("price must be a whole number of cents >= 0");
     }
-    if (!Number.isInteger(stock) || stock < 0) {
+    if (!Number.isSafeInteger(stock) || stock < 0) {
       throw new Error("stock must be a whole number >= 0");
     }
     this.#name = name.trim();

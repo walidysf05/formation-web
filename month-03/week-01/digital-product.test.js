@@ -51,3 +51,10 @@ test("isAvailable() still rejects an invalid quantity", () => {
   assertThrows(() => book.isAvailable(-1));
   assertThrows(() => book.isAvailable("2"));
 });
+
+test("DigitalProduct rejects quantities beyond the safe integer range", () => {
+  const book = new DigitalProduct("E-book", 1200, 4.5);
+  assertThrows(() => book.isAvailable(1e308));
+  assertThrows(() => book.removeFromStock(1e308));
+  assertThrows(() => new Cart().add(book, 1e308));
+});
