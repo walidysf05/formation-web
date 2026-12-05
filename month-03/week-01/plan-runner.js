@@ -89,7 +89,9 @@ const cases = {
   "044": () => { const k = keyboard(3), c = new Cart(); c.add(k, 2); k.removeFromStock(2); assert.equal(k.stock, 1); assert.equal(err(() => c.checkout()), '"Keyboard" is no longer available'); assert.equal(k.stock, 1); assert.equal(c.itemCount, 2); },
   "045": () => { const k = keyboard(), c = new Cart(); c.add(k, 2); assert.equal(c.checkout(), 5980); assert.equal(c.checkout(), 0); assert.equal(k.stock, 3); },
   "046": () => { const c = cart7530(); c.applyCode(new PromoCode("A", 10)); c.checkout(); c.add(keyboard(), 1); assert.equal(c.totalToPay, 2990); },
-  // ---------- H. Cas plus méchants (tests exploratoires) ----------
+  
+  // H. Cas plus méchants (tests exploratoires) 
+  
   "047": () => { const c = new Cart();
     try { c.add(new Product("A", Number.MAX_SAFE_INTEGER, 5)); c.add(new Product("B", 2, 5)); } catch { return; }
     const exact = BigInt(Number.MAX_SAFE_INTEGER) + 2n;
