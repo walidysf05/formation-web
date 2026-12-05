@@ -115,3 +115,8 @@ test("fromText() is static: it belongs to the class, not to an instance", () => 
   assertEqual(promo.fromText, undefined);
   assertEqual(typeof PromoCode.fromText, "function");
 });
+
+test("fromText() rejects Unicode lookalike letters", () => {
+  assertThrows(() => PromoCode.fromText("ſoldes20"));
+  assertThrows(() => PromoCode.fromText("bıenvenue10"));
+});

@@ -55,10 +55,12 @@ export class PromoCode {
    * @returns {number} The total after discount, in cents (rounded).
    */
   apply(totalInCents) {
-    if (!Number.isInteger(totalInCents) || totalInCents < 0) {
+    if (!Number.isSafeInteger(totalInCents) || totalInCents < 0) {
       throw new Error("total must be a whole number of cents >= 0");
     }
-    return Math.round((totalInCents * (100 - this.#percent)) / 100);
+    const discounted =
+      (BigInt(totalInCents) * BigInt(100 - this.#percent) + 50n) / 100n;
+    return Number(discounted);
   }
 
   /**
@@ -74,7 +76,13 @@ export class PromoCode {
     if (typeof text !== "string") {
       throw new Error("text must be a string");
     }
-    const code = text.replace(/\s+/g, "").toUpperCase();
+    const compactText = text.replace(/\s+/g, "");
+    // Promo codes are ASCII: Unicode lookalike letters must not impersonate
+    // the Latin characters used by the official codes.
+    if (!/^[A-Za-z0-9]+$/.test(compactText)) {
+      throw new Error(`unknown promo code "${text.trim()}"`);
+    }
+    const code = compactText.toUpperCase();
     const percent = PromoCode.#VALID_CODES.get(code);
     if (percent === undefined) {
       throw new Error(`unknown promo code "${text.trim()}"`);
