@@ -143,17 +143,29 @@ Ces cas ont été ajoutés après une première exécution où tout passait : un
 | PAN-054 (L) | Le même produit dans deux paniers | P0 | 1. `const p = new Product("Keyboard", 2990, 5)` ; deux paniers `a` et `b`<br>2. `a.add(p, 5)` et `b.add(p, 5)` (acceptés : chaque panier vérifie seul)<br>3. `a.checkout()`<br>4. `err(() => b.checkout())`<br>5. lire `p.stock` et `b.itemCount` | stock `5`, deux paniers de `5` | `a.checkout()` renvoie `14950` et `p.stock` vaut `0`. `b.checkout()` lance « "Keyboard" is no longer available » ; `p.stock` reste `0` et `b` garde ses 5 articles. | moyenne | Conforme au résultat attendu | réussi |
 | PAN-055 (L) | Remise sur un très gros total | P0 | 1. `new PromoCode("A", 10).apply(Number.MAX_SAFE_INTEGER)` | total `9007199254740991` à 10 % | `8106479329266892` : la valeur exacte, sans perte de précision. | basse | Conforme au résultat attendu | réussi |
 
+### I. Cas issus de la session exploratoire
+
+Ces cas viennent de la session exploratoire du 5 décembre 2026 (voir `exploratoire.md`, charte : « essayer de faire un total négatif ou incohérent »). Ils ont été exécutés avec `plan-runner.js` sur le code **après** les corrections des Issues #20 à #24.
+
+| ID | Titre | Prérequis | Étapes | Données de test | Résultat attendu | Priorité | Résultat obtenu | Statut |
+|---|---|---|---|---|---|---|---|---|
+| PAN-056 (E) | Produit factice dont le prix change après l'ajout : total négatif | P0 ; panier vide | 1. `const fake = { name: "Fake", price: 100, isAvailable: () => true, removeFromStock() {} }`<br>2. `const cart = new Cart(); cart.add(fake, 2)`<br>3. `fake.price = -500`<br>4. lire `cart.total` et `formatEuro(cart.total)`<br>5. `cart.applyCode(new PromoCode("A", 10))` puis `err(() => cart.totalToPay)` | objet factice dont le prix est modifiable : `-500`, puis `NaN` | Le total n'est jamais négatif ni `NaN` : le panier ne se fie pas à un prix modifiable après l'ajout (il le copie, ou refuse ces objets). Aucune erreur sans rapport avec l'action n'apparaît. | moyenne | `cart.total` vaut `-1000` et `formatEuro` renvoie `"-10,00 €"` ; avec un code promo, `totalToPay` lance « total must be a whole number of cents >= 0 » ; avec `fake.price = NaN`, `total` vaut `NaN` et `checkout()` renvoie `NaN`. Issue à ouvrir. | échec |
+| PAN-057 (E) | Piège : la validation échoue pendant le retrait des stocks, rien ne doit avoir changé | P0 ; panier vide | 1. `const real = new Product("Real", 2990, 5); const fake = { name: "Fake", price: 100, isAvailable: () => true };`<br>2. `cart.add(real, 2); cart.add(fake, 1)`<br>3. `err(() => cart.checkout())`<br>4. lire `real.stock` et `cart.itemCount`<br>5. `err(() => cart.checkout())` une 2e fois, relire `real.stock` | un produit réel et un produit factice sans `removeFromStock` | Après l'erreur, `real.stock` reste `5` et le panier garde ses `3` articles ; un 2e essai ne baisse pas encore le stock. (Ou `add` refuse le produit factice.) | haute | Erreur « product.removeFromStock is not a function », mais `real.stock` est déjà à `3` et le panier n'est pas vidé ; au 2e essai, `real.stock` passe à `1` : le stock est baissé deux fois. Issue à ouvrir. | échec |
+| PAN-058 (L) | Un prix `-0` s'affiche « -0,00 € » | P0 | 1. `const p = new Product("Free", -0, 1)`<br>2. `String(p)`<br>3. `formatEuro(-0)` | prix `-0` | Le prix `-0` est refusé ou normalisé en `0` : l'affichage est « Free : 0,00 € », jamais « -0,00 € ». | basse | `-0` est accepté ; `String(p)` renvoie `"Free : -0,00 €"` et `formatEuro(-0)` renvoie `"-0,00 €"` (le total du panier, lui, reste `0`). Issue à ouvrir. | échec |
+| PAN-059 (L) | Un nom invisible est accepté | P0 | 1. `const p = new Product("\u200B", 100, 1)`<br>2. `String(p)`<br>3. lire `p.name.length` | nom `"\u200B"` (espace de largeur nulle, U+200B) | Le nom est refusé comme un nom vide : « name must be a non-empty string ». | basse | Le nom est accepté : `p.name.length` vaut `1` et le produit s'affiche sans nom visible. U+3000 et U+FEFF sont bien refusés ; U+200E est accepté aussi. Issue à ouvrir. | échec |
+| PAN-060 (L) | `isExpired(null)` sur un produit périmé | P0 | 1. `const y = new PerishableProduct("Y", 100, 1, new Date("2005-05-05"))`<br>2. `y.isExpired()`<br>3. `y.isExpired(null)` | date passée ; `now = null` | `isExpired(null)` lance une erreur ou traite `null` comme « maintenant » : `true`, car le produit est périmé depuis 2005. | basse | `isExpired()` vaut `true`, mais `isExpired(null)` vaut `false` (la valeur par défaut ne s'applique pas à `null`) ; `isExpired("2077")` et `isExpired(0)` valent aussi `false`. Issue à ouvrir. | échec |
+
 ## Récapitulatif
 
 | Indicateur | Nombre |
 |---|---:|
-| Nombre total de cas | 55 |
+| Nombre total de cas | 60 |
 | Cas normaux (N) | 10 |
-| Cas limites (L) | 25 |
-| Cas d'erreur (E) | 20 |
-| Priorité haute | 29 |
-| Priorité moyenne | 23 |
-| Priorité basse | 3 |
+| Cas limites (L) | 28 |
+| Cas d'erreur (E) | 22 |
+| Priorité haute | 30 |
+| Priorité moyenne | 24 |
+| Priorité basse | 6 |
 
 Les 5 cas « pièges de testeur » sont : PAN-017 (deux ajouts qui dépassent le stock ensemble), PAN-023 (`0.1 + 0.2`), PAN-024 (l'espace avant `€`), PAN-036 (code promo en minuscules avec des espaces) et PAN-043 (validation qui échoue au milieu).
 
@@ -177,6 +189,7 @@ Les cas couvrent les classes d'équivalence valides et invalides et leurs fronti
 | Cas bloqués | 1 | 1 |
 | Issues ouvertes | 6 (5 bugs + 1 question) | 1 (Q) |
 
+Après corrections (les 55 premiers cas rejoués le 5 décembre 2026) : 54 réussis, 0 échec, 1 bloqué (PAN-052, la règle n'est pas décidée). Les 5 cas de la session exploratoire (groupe I, PAN-056 à PAN-060) ont tous échoué : en tout **60 cas** exécutés, 54 réussis, 5 échoués, 1 bloqué.
 
 ### Issues liées
 
@@ -188,3 +201,8 @@ Les cas couvrent les classes d'équivalence valides et invalides et leurs fronti
 | #23 | PAN-047 | Le total du panier est arrondi en silence au-delà de 9007199254740991 centimes | basse |
 | #24 | PAN-051 | `PromoCode.fromText` accepte des lettres d'autres alphabets (`ſoldes20`, `bıenvenue10`) | basse |
 | #25 | PAN-052 | Question : un `PromoCode` fabriqué à la main (`PIRATE`, 100 %) est accepté par le panier | à décider |
+| à ouvrir | PAN-057 | `checkout()` baisse les stocks deux fois si un produit échoue pendant le retrait | haute | non corrigé |
+| à ouvrir | PAN-056 | Un produit factice dont le prix change après l'ajout donne un total négatif ou `NaN` | moyenne | non corrigé |
+| à ouvrir | PAN-058 | Un prix `-0` s'affiche « -0,00 € » | basse | non corrigé |
+| à ouvrir | PAN-059 | Un nom invisible (U+200B) est accepté | basse | non corrigé |
+| à ouvrir | PAN-060 | `isExpired(null)` vaut `false` pour un produit périmé | basse | non corrigé |
