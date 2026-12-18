@@ -3,6 +3,7 @@
 import { test, assertEqual, assertThrows } from "./tests.js";
 import { Product } from "./product.js";
 import { DigitalProduct } from "./digital-product.js";
+import { Cart } from "./cart.js"; 
 
 test("a DigitalProduct is a Product", () => {
   assertEqual(new DigitalProduct("E-book", 999, 4.5) instanceof Product, true);
