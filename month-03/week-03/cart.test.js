@@ -434,3 +434,13 @@ test("NOT-IN-PLAN : a refused add() leaves an existing line unchanged", () => {
   expect(cart.lines[0].quantity).toBe(2);
   expect(cart.total).toBe(2 * 2990);
 });
+
+test("NOT-IN-PLAN : adding to a line cannot push its quantity past the maximum safe integer", () => {
+  const freeBook = new DigitalProduct("Free e-book", 0, 1); // price 0, so the total stays exact
+  cart.add(freeBook, Number.MAX_SAFE_INTEGER);
+
+  const action = () => cart.add(freeBook, 1);
+
+  expect(action).toThrow("cart quantity exceeds the maximum safe integer");
+  expect(cart.itemCount).toBe(Number.MAX_SAFE_INTEGER);
+});
