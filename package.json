@@ -18,6 +18,7 @@
       "month-03/week-01/*.js",
       "!**/tests.js",
       "!**/demo.js",
+      "!**/plan-runner.js",
       "!**/*.test.js"
     ]
   },
