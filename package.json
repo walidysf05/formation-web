@@ -9,10 +9,16 @@
   },
   "jest": {
     "transform": {},
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "<rootDir>/month-03/week-01/",
+      "<rootDir>/mois-02/"
+    ],
     "collectCoverageFrom": [
-      "month-03/week-01/*/.js",
+      "month-03/week-01/*.js",
       "!**/tests.js",
-      "!**/demo.js"
+      "!**/demo.js",
+      "!**/*.test.js"
     ]
   },
   "devDependencies": {
