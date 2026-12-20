@@ -47,6 +47,7 @@ export class Cart {
       product === null ||
       typeof product !== "object" ||
       typeof product.isAvailable !== "function" ||
+      typeof product.removeFromStock !== "function" || 
       typeof product.name !== "string" ||
       !Number.isSafeInteger(product.price) ||
       product.price < 0
@@ -58,10 +59,9 @@ export class Cart {
     const line = this.#findLine(product);
     const alreadyInCart = line ? line.quantity : 0;
     const wantedQuantity = alreadyInCart + quantity;
-    const projectedItemCount = this.#lines.reduce(
-      (sum, item) => sum + BigInt(item.quantity),
-      0n,
-    ) + BigInt(quantity);
+    const projectedItemCount =
+      this.#lines.reduce((sum, item) => sum + BigInt(item.quantity), 0n) +
+      BigInt(quantity);
 
     if (
       !Number.isSafeInteger(wantedQuantity) ||
@@ -75,10 +75,12 @@ export class Cart {
 
     // Keep cart totals exact: Number cannot represent every integer above
     // Number.MAX_SAFE_INTEGER, so refuse an addition that would exceed it.
-    const projectedTotal = this.#lines.reduce(
-      (sum, item) => sum + BigInt(item.product.price) * BigInt(item.quantity),
-      0n,
-    ) + BigInt(product.price) * BigInt(quantity);
+    const projectedTotal =
+      this.#lines.reduce(
+        (sum, item) => sum + BigInt(item.product.price) * BigInt(item.quantity),
+        0n,
+      ) +
+      BigInt(product.price) * BigInt(quantity);
 
     if (projectedTotal > BigInt(Number.MAX_SAFE_INTEGER)) {
       throw new Error("cart total exceeds the maximum safe integer in cents");
