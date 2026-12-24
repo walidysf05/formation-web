@@ -1,0 +1,2 @@
+
+`npm test` passe malgré l'erreur parce que les annotations de type sont simplement retirées avant l'exécution, sans aucune vérification : le JavaScript restant accepte un texte à la place d'un nombre, et seul `npm run types`, qui analyse le code sans l'exécuter, détecte l'incohérence.

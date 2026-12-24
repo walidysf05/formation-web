@@ -5,10 +5,14 @@
   "scripts": {
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
     "test:watch": "node --experimental-vm-modules node_modules/jest/bin/jest.js --watch",
-    "test:coverage": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage"
+    "test:coverage": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage",
+    "types": "tsc --noEmit"
   },
   "jest": {
     "transform": {},
+    "extensionsToTreatAsEsm": [
+      ".ts"
+    ],
     "testPathIgnorePatterns": [
       "/node_modules/",
       "<rootDir>/month-03/week-01/",
@@ -16,14 +20,13 @@
       "<rootDir>/month-03/todolist-playwright/"
     ],
     "collectCoverageFrom": [
-      "month-03/week-01/*.js",
-      "!**/tests.js",
-      "!**/demo.js",
-      "!**/plan-runner.js",
-      "!**/*.test.js"
+      "month-03/week-04/**/*.ts",
+      "!**/*.test.ts"
     ]
   },
   "devDependencies": {
-    "jest": "^30.5.2"
+    "@types/jest": "^30.0.0",
+    "jest": "^30.5.2",
+    "typescript": "^7.1.2"
   }
 }
