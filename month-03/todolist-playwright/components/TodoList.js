@@ -18,15 +18,13 @@ import { saveTodos } from "../functions/storage.js";
 const PRIORITIES = {
   low: { label: "Basse", badge: "text-bg-secondary" },
   normal: { label: "Normale", badge: "text-bg-primary" },
-  high: { label: "Haute", badge: "text-bg-danger" },
-  urgent: { label:"Urgente", badge: "text-bg-warning"},
+  high: { label: "Haute", badge: "text-bg-warning" },
+  urgent: { label: "Urgente", badge: "text-bg-danger" },
 };
-
 
 // Une seule tâche.
 
 class TodoListItem {
-  
   constructor(todo, onToggle, onDelete) {
     const id = "todo-" + todo.id;
     const priority = PRIORITIES[todo.priority] ?? PRIORITIES.normal;
@@ -37,14 +35,12 @@ class TodoListItem {
     });
 
     // La case à cocher
-    const checkbox = (
-        createElement("input", {
-        type: "checkbox",
-        class: "form-check-input",
-        id: id,
-      })
-    );
-   
+    const checkbox = createElement("input", {
+      type: "checkbox",
+      class: "form-check-input",
+      id: id,
+    });
+
     checkbox.checked = todo.completed;
 
     // Le texte (barré si la tâche est faite)
@@ -68,7 +64,7 @@ class TodoListItem {
     const trash = createElement("button", {
       type: "button",
       class: "ms-auto btn btn-danger btn-sm",
-      "aria-label": "Supprimer la tâche",
+      "aria-label": "Supprimer la tâche " + todo.title,
     });
     trash.innerHTML = '<i class="bi bi-trash" aria-hidden="true"></i>';
 
@@ -90,9 +86,7 @@ class TodoListItem {
 // Garder les tâches et gèrer les boutons de la page .
 
 export class TodoList {
-  
   constructor(todos) {
-    
     this.todos = todos;
 
     this.filter = "all";
@@ -132,7 +126,7 @@ export class TodoList {
     });
   }
 
-  // Actions 
+  // Actions
 
   add() {
     const title = this.input.value.trim();
@@ -181,7 +175,7 @@ export class TodoList {
    * @returns {void}
    */
   changeFilter(button) {
-    this.filter = (button.dataset.filter);
+    this.filter = button.dataset.filter;
 
     // Seul le bouton cliqué est mis en évidence
     this.filterButtons.forEach((b) => b.classList.remove("active"));
@@ -190,10 +184,10 @@ export class TodoList {
     this.render();
   }
 
-  // Affichage 
+  // Affichage
 
   // Après chaque changement : on sauvegarde, puis on redessine.
-   
+
   update() {
     saveTodos(this.todos);
     this.render();
@@ -215,7 +209,7 @@ export class TodoList {
   }
 
   // Redessine toute la liste à partir du tableau.
-  
+
   render() {
     this.list.textContent = "";
 
@@ -231,7 +225,6 @@ export class TodoList {
     }
 
     this.renderFooter();
-
   }
 
   renderFooter() {

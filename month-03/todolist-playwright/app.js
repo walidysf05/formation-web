@@ -3,10 +3,9 @@ import { createElement } from "./functions/dom.js";
 import { loadTodos, saveTodos } from "./functions/storage.js";
 import { TodoList } from "./components/TodoList.js";
 
-
 const API_URL = "https://jsonplaceholder.typicode.com/todos?_limit=5";
 
-// Reprendre la sauvegarde 
+// Reprendre la sauvegarde
 
 let todos = loadTodos();
 
@@ -31,7 +30,6 @@ if (todos === null) {
 
     const alert = createElement("div", {
       class: "alert alert-danger",
-      role: "alert",
     });
     alert.textContent =
       "Impossible de charger les tâches. Vérifie ta connexion.";

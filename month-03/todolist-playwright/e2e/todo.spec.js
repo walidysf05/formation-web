@@ -1,5 +1,11 @@
 import { test, expect } from "@playwright/test";
 
+async function ajouterTache(page, titre, priorite = "normal") {
+  await page.getByLabel("Titre de la tâche").fill(titre);
+  await page.getByLabel("Priorité").selectOption(priorite);
+  await page.getByRole("button", { name: "Ajouter", exact: true }).click();
+}
+
 test.beforeEach(async ({ page }) => {
   // Fausse réponse de l'API : la liste démarre vide
   await page.route("**/jsonplaceholder.typicode.com/**", (route) =>
@@ -9,9 +15,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("ajouter une tâche urgente", async ({ page }) => {
-  await page.getByLabel("Titre de la tâche").fill("Apprendre Playwright");
-  await page.getByLabel("Priorité").selectOption("urgent");
-  await page.getByRole("button", { name: "Ajouter", exact: true }).click();
+  await ajouterTache(page, "Apprendre Playwright", "urgent");
 
   const tache = page
     .getByRole("listitem")
@@ -23,8 +27,7 @@ test("ajouter une tâche urgente", async ({ page }) => {
 
 test("cocher une tâche", async ({ page }) => {
   //Préparer
-  await page.getByLabel("Titre de la tâche").fill("Réviser");
-  await page.getByRole("button", { name: "Ajouter", exact: true }).click();
+  await ajouterTache(page, "Réviser");
 
   //Agir
   await page.getByRole("checkbox", { name: "Réviser" }).check();
@@ -39,8 +42,7 @@ test("cocher une tâche", async ({ page }) => {
 
 test("supprimer une tâche", async ({ page }) => {
   // Préparer
-  await page.getByLabel("Titre de la tâche").fill("A supprimer");
-  await page.getByRole("button", { name: "Ajouter", exact: true }).click();
+  await ajouterTache(page, "A supprimer");
   await expect(page.getByRole("listitem")).toHaveCount(1);
 
   // Agir
@@ -55,8 +57,7 @@ test("supprimer une tâche", async ({ page }) => {
 
 test("sauvegarde localStorage", async ({ page }) => {
   // Préparer
-  await page.getByLabel("Titre de la tâche").fill("A sauvegarder");
-  await page.getByRole("button", { name: "Ajouter", exact: true }).click();
+  await ajouterTache(page, "A sauvegarder");
   await page.getByRole("checkbox", { name: "A sauvegarder" }).check();
   await expect(page.getByRole("listitem")).toHaveCount(1);
 
@@ -68,4 +69,29 @@ test("sauvegarde localStorage", async ({ page }) => {
   await expect(page.getByRole("listitem")).toContainText("A sauvegarder");
   await expect(page.getByRole("checkbox", { name: "A sauvegarder" })).toBeChecked();
   await expect(page.locator("#counter")).toHaveText("Toutes les tâches sont terminées.");
+});
+
+test("afficher une erreur si l'API échoue", async ({ page }) => {
+  // Préparer : l'API répond 500 (cette route passe avant celle du beforeEach)
+  await page.route("**/jsonplaceholder.typicode.com/**", (route) =>
+    route.fulfill({ status: 500 }),
+  );
+  // Le beforeEach a déjà sauvegardé [] : sans ce nettoyage, l'API n'est pas rappelée
+  await page.evaluate(() => localStorage.clear());
+
+  // Agir
+  await page.reload();
+
+  // Vérifier
+  await expect(page.locator("#message .alert")).toHaveText(
+    "Impossible de charger les tâches. Vérifie ta connexion.",
+  );
+  await expect(page.getByRole("listitem")).toHaveCount(0);
+  await expect(page.locator("#counter")).toHaveText(
+    "Aucune tâche pour le moment.",
+  );
+
+  // La liste reste utilisable après l'erreur
+  await ajouterTache(page, "Hors ligne");
+  await expect(page.getByRole("listitem")).toHaveCount(1);
 });
