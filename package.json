@@ -12,7 +12,8 @@
     "testPathIgnorePatterns": [
       "/node_modules/",
       "<rootDir>/month-03/week-01/",
-      "<rootDir>/mois-02/"
+      "<rootDir>/mois-02/",
+      "<rootDir>/month-03/todolist-playwright/"
     ],
     "collectCoverageFrom": [
       "month-03/week-01/*.js",
