@@ -269,3 +269,19 @@ test.each([
 
   expect(action).toThrow();
 });
+
+test("NOT-IN-PLAN : removeFromStock() says why it refuses", () => {
+  const product = new Product("Keyboard", 2990, 1);
+  let message = "";
+
+  try {
+    product.removeFromStock(2);
+  } catch (e) {
+    // e is unknown: check it is an Error before reading e.message
+    if (e instanceof Error) {
+      message = e.message;
+    }
+  }
+
+  expect(message).toBe('not enough stock for "Keyboard"');
+});
