@@ -1,7 +1,7 @@
 // product.ts
 
-import { formatEuro } from './money.ts';
-import { assertPositiveInteger } from './validation.ts';
+import { formatEuro } from "./money.ts";
+import { assertPositiveInteger } from "./validation.ts";
 
 /**
  * A product for sale. The price (in cents) and the stock are private:
@@ -9,11 +9,8 @@ import { assertPositiveInteger } from './validation.ts';
  * {@link Product#removeFromStock}.
  */
 export class Product {
-  /** @type {string} */
   #name: string;
-  /** @type {number} Price in cents. */
   #price: number;
-  /** @type {number} */
   #stock: number;
 
   /**
@@ -47,7 +44,11 @@ export class Product {
    * @throws {Error} If `data` is not an object, or a value is invalid.
    * @returns {Product}
    */
-  static fromObject(data: { name: string; price: number; stock: number }): Product {
+  static fromObject(data: {
+    name: string;
+    price: number;
+    stock: number;
+  }): Product {
     if (typeof data !== "object" || data === null) {
       throw new Error("data must be an object like { name, price, stock }");
     }
@@ -55,17 +56,14 @@ export class Product {
     return new Product(name, price, stock);
   }
 
-  /** @type {string} Product name (read-only). */
   get name() {
     return this.#name;
   }
 
-  /** @type {number} Price in cents (read-only). */
   get price() {
     return this.#price;
   }
 
-  /** @type {number} Quantity currently in stock (read-only). */
   get stock() {
     return this.#stock;
   }
@@ -93,7 +91,7 @@ export class Product {
   removeFromStock(quantity: number): void {
     assertPositiveInteger(quantity, "quantity");
     if (!this.isAvailable(quantity)) {
-      throw new Error(`not enough stock for "${this.#name}"`);
+      throw new Error(`"${this.#name}" is not available`);
     }
     this.#stock -= quantity;
   }

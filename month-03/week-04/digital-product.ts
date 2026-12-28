@@ -1,13 +1,12 @@
 // digital-product.ts
 
-import { Product } from './product.ts';
-import { assertPositiveInteger } from './validation.ts';
+import { Product } from "./product.ts";
+import { assertPositiveInteger } from "./validation.ts";
 
 /**
  * A digital product (e-book...): copies never run out, so the stock is unlimited.
  */
 export class DigitalProduct extends Product {
-  /** @type {number} */
   #sizeMb: number;
 
   /**
@@ -24,12 +23,10 @@ export class DigitalProduct extends Product {
     this.#sizeMb = sizeMb;
   }
 
-  /** @type {number} File size in MB (read-only). */
   get sizeMb() {
     return this.#sizeMb;
   }
 
-  /** @type {number} Unlimited stock. */
   override get stock() {
     return Infinity;
   }

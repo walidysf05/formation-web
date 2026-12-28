@@ -5,15 +5,12 @@
  * Both are private and read through getters.
  */
 export class PromoCode {
-  /** @type {string} */
   #code: string;
-  /** @type {number} */
   #percent: number;
 
   /**
    * The valid codes (in capital letters, without spaces) and their percentage.
    *  `static` = it belongs to the class itself, not to one promo code.
-   * @type {Map<string, number>}
    */
   static #VALID_CODES: Map<string, number> = new Map([
     ["BIENVENUE10", 10],
@@ -36,12 +33,10 @@ export class PromoCode {
     this.#percent = percent;
   }
 
-  /** @type {string} The code (read-only). */
   get code() {
     return this.#code;
   }
 
-  /** @type {number} The discount in percent (read-only). */
   get percent() {
     return this.#percent;
   }

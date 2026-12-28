@@ -283,5 +283,5 @@ test("NOT-IN-PLAN : removeFromStock() says why it refuses", () => {
     }
   }
 
-  expect(message).toBe('not enough stock for "Keyboard"');
+  expect(message).toBe('"Keyboard" is not available');
 });

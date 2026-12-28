@@ -1,8 +1,8 @@
 // cart.ts
 
-import { assertPositiveInteger } from './validation.ts';
-import { PromoCode } from './promo.ts';
-import type { Product } from './product.ts';
+import { assertPositiveInteger } from "./validation.ts";
+import { PromoCode } from "./promo.ts";
+import type { Product } from "./product.ts";
 
 export type CartLine = { product: Product; quantity: number };
 
@@ -11,10 +11,7 @@ export type CartLine = { product: Product; quantity: number };
  * Adding to the cart does not lower the product's stock.
  */
 export class Cart {
-  /** @type {CartLine[]} */
   #lines: CartLine[] = [];
-
-  /** @type {PromoCode | null} The promo code is use (only one at a time). */
   #promoCode: PromoCode | null = null;
 
   /**
@@ -41,7 +38,7 @@ export class Cart {
       product === null ||
       typeof product !== "object" ||
       typeof product.isAvailable !== "function" ||
-      typeof product.removeFromStock !== "function" || 
+      typeof product.removeFromStock !== "function" ||
       typeof product.name !== "string" ||
       !Number.isSafeInteger(product.price) ||
       product.price < 0
@@ -64,7 +61,7 @@ export class Cart {
       throw new Error("cart quantity exceeds the maximum safe integer");
     }
     if (!product.isAvailable(wantedQuantity)) {
-      throw new Error(`not enough stock for "${product.name}"`);
+      throw new Error(`"${product.name}" is not available`);
     }
 
     // Keep cart totals exact: Number cannot represent every integer above
@@ -147,12 +144,10 @@ export class Cart {
     this.#promoCode = promoCode;
   }
 
-  /** @type {number} Total number of items (sum of the quantities). */
   get itemCount() {
     return this.#lines.reduce((sum, line) => sum + line.quantity, 0);
   }
 
-  /** @type {number} Cart total in cents. */
   get total() {
     return this.#lines.reduce(
       (sum, line) => sum + line.product.price * line.quantity,
@@ -160,18 +155,10 @@ export class Cart {
     );
   }
 
-  /**
-   * @type {number} Amount to pay in cents: the total after the promo code
-   *  (the same as `total` if there is no code).
-   */
   get totalToPay() {
     return this.#promoCode ? this.#promoCode.apply(this.total) : this.total;
   }
 
-  /**
-   * The cart lines. This is a copy: changing it does not change the cart.
-   * @type {CartLine[]}
-   */
   get lines(): CartLine[] {
     return this.#lines.map((line) => ({ ...line }));
   }

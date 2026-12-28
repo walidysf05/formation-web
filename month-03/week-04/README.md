@@ -1,5 +1,9 @@
 # Semaine 4 : la bibliothèque de panier en TypeScript
 
+## Prérequis
+
+Node.js **22.18 ou plus récent** sur la branche 22, ou **24 et plus** : les tests exécutent directement les fichiers `.ts`.
+
 ## Commandes
 
 À lancer depuis la racine `formation-web` :

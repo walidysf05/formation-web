@@ -7,7 +7,6 @@ import { Product } from './product.ts';
  * It IS a Product, with one extra rule: an expired product is not available.
  */
 export class PerishableProduct extends Product {
-  /** @type {Date} */
   #expirationDate: Date;
 
   /**
@@ -28,7 +27,6 @@ export class PerishableProduct extends Product {
     this.#expirationDate = new Date(expirationDate); // our own copy
   }
 
-  /** @type {Date} A copy: a Date is mutable, so we never give the real one. */
   get expirationDate() {
     return new Date(this.#expirationDate);
   }

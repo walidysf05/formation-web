@@ -10,8 +10,8 @@
  * @throws {Error} If `value` is not an safe integer > 0.
  * @returns {void}
  */
-export function assertPositiveInteger(value: number, label: string): void {
-  if (!Number.isSafeInteger(value) || value as number <= 0) {
+export function assertPositiveInteger(value: unknown, label: string): void {
+  if (!Number.isSafeInteger(value) || (value as number) <= 0) {
     throw new Error(`${label} must be a whole number > 0`);
   }
 }

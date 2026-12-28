@@ -75,7 +75,7 @@ test("PAN-028 : the cart refuses an expired product", () => {
 
   const action = () => cart.add(yogurt);
 
-  expect(action).toThrow('not enough stock for "Yogurt"');
+  expect(action).toThrow('"Yogurt" is not available');
   expect(cart.itemCount).toBe(0);
 });
 
@@ -84,7 +84,7 @@ test("PAN-028 : removeFromStock() refuses an expired product and the stock stays
 
   const action = () => yogurt.removeFromStock(1);
 
-  expect(action).toThrow('not enough stock for "Yogurt"');
+  expect(action).toThrow('"Yogurt" is not available');
   expect(yogurt.stock).toBe(4);
 });
 
