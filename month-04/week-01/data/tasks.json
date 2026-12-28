@@ -1,0 +1,27 @@
+[
+  {
+    "id": 1,
+    "title": "Create the project structure",
+    "done": false
+  },
+  {
+    "id": 2,
+    "title": "Configure TypeScript",
+    "done": false
+  },
+  {
+    "id": 3,
+    "title": "Write the Task type",
+    "done": false
+  },
+  {
+    "id": 4,
+    "title": "Read the JSON file",
+    "done": false
+  },
+  {
+    "id": 5,
+    "title": "Add Jest tests",
+    "done": false
+  }
+]
