@@ -45,3 +45,28 @@ Open http://localhost:3000/api/tasks, then stop the server with CTRL+C.
 - Checking the method and the path with a chain of `if / else`.
 - Removing the query string from the URL.
 - Writing the 404 and 500 responses myself.
+
+## Express server
+
+```bash
+npm run dev    # restarts when you save
+npm test -- month-04
+```
+
+| Request | Status | Response |
+|---|---|---|
+| `GET /api/health` | 200 | `{ "status": "ok" }` |
+| `GET /api/tasks` | 200 | All tasks |
+| `GET /api/tasks?done=true` (or `false`) | 200 | Filtered tasks |
+| `GET /api/tasks/1` | 200 | One task |
+| `GET /api/tasks/99` | 404 | `{ "error": "Task not found" }` |
+| `GET /api/xyz` | 404 | `{ "error": "Route not found" }` |
+
+An unknown filter value (`?done=abc`) returns the full list.
+
+### Anomaly (fixed)
+
+- **Steps:** open `/api/xyz`.
+- **Expected:** a JSON error with status 404.
+- **Actual:** an Express HTML page, "Cannot GET /api/xyz".
+- **Fix:** an `app.use(...)` placed after all the routes, returning JSON with status 404.

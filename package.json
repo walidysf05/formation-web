@@ -10,7 +10,8 @@
     "test:watch": "node --experimental-vm-modules node_modules/jest/bin/jest.js --watch",
     "test:coverage": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage",
     "types": "tsc --noEmit",
-    "read": "node month-04/week-01/src/read-tasks.ts"
+    "read": "node month-04/week-01/src/read-tasks.ts",
+    "dev": "node --watch month-04/week-01/src/server.ts"
   },
   "jest": {
     "transform": {},
@@ -29,9 +30,13 @@
     ]
   },
   "devDependencies": {
+    "@types/express": "^5.0.6",
     "@types/jest": "^30.0.0",
     "@types/node": "^26.6.12",
     "jest": "^30.5.2",
     "typescript": "^7.1.2"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
   }
 }
