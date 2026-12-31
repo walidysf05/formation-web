@@ -70,3 +70,17 @@ An unknown filter value (`?done=abc`) returns the full list.
 - **Expected:** a JSON error with status 404.
 - **Actual:** an Express HTML page, "Cannot GET /api/xyz".
 - **Fix:** an `app.use(...)` placed after all the routes, returning JSON with status 404.
+
+## API tests with Postman
+
+1. Run `npm run dev`.
+2. In Postman, click **Import** and choose `postman-collection.json`.
+3. Run the **Tasks API** collection.
+
+Test cases and results are in `test-plan.md`.
+
+### Known issues (to fix with input validation)
+
+- #31: invalid ids return 404 instead of 400
+- #32: `1e0` and `0x1` are accepted as id 1
+- #33: invalid `done` values return all tasks
