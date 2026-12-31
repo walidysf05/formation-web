@@ -9,7 +9,7 @@
     "erasableSyntaxOnly": true,
     "verbatimModuleSyntax": true,
     "skipLibCheck": true,
-    "types": ["jest"]
+    "types": ["jest" ,"node"]
   },
-  "include": ["month-03/week-04/**/*.ts"]
+  "include": ["month-03/week-04/**/*.ts", "month-04/**/*.ts"]
 }
