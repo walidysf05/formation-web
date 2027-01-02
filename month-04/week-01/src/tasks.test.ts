@@ -7,7 +7,7 @@ const list: Task[] = [
 ];
 
 describe("filterTasks", () => {
-  test("returns the full list witout a filter", () => {
+  test("returns the full list without a filter", () => {
     expect(filterTasks(list)).toEqual(list);
   });
 
